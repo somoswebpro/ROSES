@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Campo de rosas 3D — Carta vintage</title>
+<meta name="description" content="Campo de rosas 3D con un sobre vintage interactivo: sello de cera, listón borgoña, cordón y una carta que se despliega en 3D.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0a0306">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="stylesheet" href="./styles.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="campo"></div>
+<div id="vig"></div>
+<div id="grain"></div>
+<div id="frase"></div>
+
+<button id="gear" type="button" aria-label="Panel de administración" hidden>⚙</button>
+<aside id="admin" aria-label="Panel de administración">
+  <h2>Panel de administración</h2>
+  <label>Frase sobre las rosas<textarea id="a-frase" rows="2"></textarea></label>
+  <div class="row">
+    <label>Posición<select id="a-pos"><option value="arriba">Arriba</option><option value="centro">Centro</option><option value="abajo">Abajo</option></select></label>
+    <label>Letra<select id="a-font"><option value="script">Caligráfica</option><option value="serif">Serif elegante</option><option value="sans">Moderna</option></select></label>
+  </div>
+  <div class="row">
+    <label>Tamaño<input id="a-size" type="range" min="3" max="12" step="0.5"></label>
+    <label>Color<input id="a-color" type="color"></label>
+  </div>
+  <hr>
+  <label class="chk"><input id="a-sobre" type="checkbox"> Mostrar el sobre al final</label>
+  <label>Para<input id="a-para" type="text" placeholder="Nombre"></label>
+  <label>Carta<textarea id="a-carta" rows="7"></textarea></label>
+  <label>Firma<input id="a-firma" type="text"></label>
+  <div class="btns"><button id="a-save" type="button">Guardar</button><button id="a-test" type="button">Probar sobre</button><button id="a-copy" type="button">Copiar config</button><button id="a-reset" type="button">Restablecer</button></div>
+  <p id="a-status"></p>
+  <textarea id="a-json" hidden readonly></textarea>
+</aside>
+
+<p id="sobre-hint" hidden>Toca el sello para abrir</p>
+<button id="c-cerrar" type="button" hidden>Cerrar carta</button>
+
+<div id="ui">
+  <button id="replay" type="button">↻ Reabrir</button>
+</div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
